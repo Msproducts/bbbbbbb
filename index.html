@@ -276,21 +276,17 @@
                 <span class="text-xs uppercase tracking-widest text-deepRose font-bold">My Favorite Views</span>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-velvet">Prettiest Moments of Babee 📸</h2>
                 <p class="text-sm sm:text-base text-velvet/70 max-w-lg mx-auto">
-                    Tap any Polaroid to read a secret note from Saad (or tap "Add Photo" on any card to load Anam's photos directly from your gallery!).
+                    Tap any Polaroid to read a secret note from Saad! 💌
                 </p>
             </div>
 
-            <!-- 4 Polaroid Grid -->
+            <!-- 4 Polaroid Grid (Fixed Images: photo1.jpg to photo4.jpg) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-6 pt-4">
                 
                 <!-- Card 1 -->
                 <div class="polaroid -rotate-2 relative group cursor-pointer" onclick="openPhotoModal(0)">
                     <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-100">
-                        <img id="photo-img-0" src="photo-img-0" alt="Anam Photo 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                        <label onclick="event.stopPropagation()" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-white text-velvet text-xs font-semibold px-3 py-1.5 rounded-full shadow cursor-pointer transition flex items-center gap-1">
-                            <span>📷</span> Set Photo
-                            <input type="file" accept="image/*" class="hidden" onchange="loadUserPhoto(event, 0)">
-                        </label>
+                        <img id="photo-img-0" src="photo1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/2b1b24/ffd6e3?text=Anam+%E2%9C%A8%0A(photo1.jpg)';" alt="Anam Photo 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="pt-4 text-center">
                         <p class="font-serif italic font-semibold text-velvet text-base">Looking gorgeous as always ✨</p>
@@ -301,11 +297,7 @@
                 <!-- Card 2 -->
                 <div class="polaroid rotate-2 relative group cursor-pointer" onclick="openPhotoModal(1)">
                     <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-100">
-                        <img id="photo-img-1" src="https://placehold.co/450x600/ffe4ec/d6336c?text=My+Babee+%F0%9F%92%95%0A(Photo+2)" alt="Anam Photo 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                        <label onclick="event.stopPropagation()" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-white text-velvet text-xs font-semibold px-3 py-1.5 rounded-full shadow cursor-pointer transition flex items-center gap-1">
-                            <span>📷</span> Set Photo
-                            <input type="file" accept="image/*" class="hidden" onchange="loadUserPhoto(event, 1)">
-                        </label>
+                        <img id="photo-img-1" src="photo2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/ffe4ec/d6336c?text=My+Babee+%F0%9F%92%95%0A(photo2.jpg)';" alt="Anam Photo 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="pt-4 text-center">
                         <p class="font-serif italic font-semibold text-velvet text-base">My prettiest Babee 💕</p>
@@ -316,11 +308,7 @@
                 <!-- Card 3 -->
                 <div class="polaroid -rotate-1 relative group cursor-pointer" onclick="openPhotoModal(2)">
                     <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-100">
-                        <img id="photo-img-2" src="https://placehold.co/450x600/ffd6e3/4a1525?text=Cutie+Pie+%F0%9F%98%8D%0A(Photo+3)" alt="Anam Photo 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                        <label onclick="event.stopPropagation()" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-white text-velvet text-xs font-semibold px-3 py-1.5 rounded-full shadow cursor-pointer transition flex items-center gap-1">
-                            <span>📷</span> Set Photo
-                            <input type="file" accept="image/*" class="hidden" onchange="loadUserPhoto(event, 2)">
-                        </label>
+                        <img id="photo-img-2" src="photo3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/ffd6e3/4a1525?text=Cutie+Pie+%F0%9F%98%8D%0A(photo3.jpg)';" alt="Anam Photo 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="pt-4 text-center">
                         <p class="font-serif italic font-semibold text-velvet text-base">That cute pout I love 😍</p>
@@ -331,11 +319,7 @@
                 <!-- Card 4 -->
                 <div class="polaroid rotate-2 relative group cursor-pointer" onclick="openPhotoModal(3)">
                     <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-100">
-                        <img id="photo-img-3" src="https://placehold.co/450x600/fff0f5/d6336c?text=Forever+Mine+%E2%9D%A4%EF%B8%8F%0A(Photo+4)" alt="Anam Photo 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                        <label onclick="event.stopPropagation()" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-white text-velvet text-xs font-semibold px-3 py-1.5 rounded-full shadow cursor-pointer transition flex items-center gap-1">
-                            <span>📷</span> Set Photo
-                            <input type="file" accept="image/*" class="hidden" onchange="loadUserPhoto(event, 3)">
-                        </label>
+                        <img id="photo-img-3" src="photo4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/fff0f5/d6336c?text=Forever+Mine+%E2%9D%A4%EF%B8%8F%0A(photo4.jpg)';" alt="Anam Photo 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="pt-4 text-center">
                         <p class="font-serif italic font-semibold text-velvet text-base">Forever my favorite smile ❤️</p>
@@ -681,16 +665,6 @@
                 note: "Chahe koi bhi din ho, tumhara chehra dekhte hi mera din ban jata hai. Love you forever, Saad."
             }
         ];
-
-        function loadUserPhoto(event, index) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                document.getElementById(`photo-img-${index}`).src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
 
         function openPhotoModal(index) {
             const imgSrc = document.getElementById(`photo-img-${index}`).src;
