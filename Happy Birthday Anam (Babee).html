@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Anam (Babee) ❤️ | 17 Dec</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js for gentle celebratory chimes (no external audio URLs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        roseBlush: '#FFF5F7',
+                        softPink: '#FFE4EC',
+                        deepRose: '#D6336C',
+                        warmGold: '#D4AF37',
+                        velvet: '#4A1525'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Romantic Styling */
+        body {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe8ee 50%, #fdf2f8 100%);
+            color: #4A1525;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.45;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.55;
+            }
+            80% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Polaroid Card Styling & Tilt */
+        .polaroid {
+            background: #ffffff;
+            padding: 14px 14px 28px 14px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px -8px rgba(214, 51, 108, 0.18), 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 228, 236, 0.9);
+        }
+
+        .polaroid:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 20px 40px -10px rgba(214, 51, 108, 0.28);
+            z-index: 10;
+        }
+
+        /* Candle Flame Animation */
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: scale(1) rotate(-2deg);
+                opacity: 0.95;
+            }
+            50% {
+                transform: scale(1.08, 0.95) rotate(2deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.95, 1.08) rotate(-1deg);
+                opacity: 0.9;
+            }
+        }
+
+        /* Smoke Animation after blowing candles */
+        .smoke {
+            opacity: 0;
+            transform: translateY(0);
+        }
+
+        .smoke.active {
+            animation: riseSmoke 2s ease-out forwards;
+        }
+
+        @keyframes riseSmoke {
+            0% {
+                opacity: 0.8;
+                transform: translateY(0) scale(0.6);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-35px) scale(1.6);
+            }
+        }
+
+        /* 3D Flip Cards for Reasons Why I Love You */
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(214, 51, 108, 0.14);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(145deg, #ffffff, #fff0f4);
+            border: 2px solid #ffd6e3;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #d6336c, #e64980);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid #f783ac;
+        }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Envelope Animation */
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.9s ease, opacity 0.7s ease, padding 0.6s ease;
+        }
+
+        .letter-content.open {
+            max-height: 1200px;
+            opacity: 1;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        /* Shimmer Gold Border */
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-pink-200 selection:text-velvet relative">
+
+    <!-- Confetti Overlay Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Floating Hearts & Sparkles Background -->
+    <div id="floatingBg" class="floating-bg" aria-hidden="true"></div>
+
+    <!-- Top Floating Celebration Pill -->
+    <nav class="sticky top-3 z-30 max-w-3xl mx-auto px-4">
+        <div class="bg-white/80 backdrop-blur-md border border-pink-200/80 rounded-full px-5 py-2.5 shadow-sm flex items-center justify-between text-xs sm:text-sm">
+            <span class="font-serif font-semibold text-deepRose flex items-center gap-1.5">
+                <span>✨</span> For My Babee
+            </span>
+            <div class="flex items-center gap-3 sm:gap-5 font-medium text-velvet/80">
+                <a href="#memories" class="hover:text-deepRose transition">Memories</a>
+                <a href="#cake-section" class="hover:text-deepRose transition">Make a Wish</a>
+                <a href="#love-letter" class="hover:text-deepRose transition">Letter</a>
+            </div>
+            <span class="bg-pink-100 text-deepRose font-bold px-3 py-1 rounded-full text-xs">
+                17 Dec 🎂
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-20 sm:space-y-28">
+
+        <!-- 1. HERO SECTION -->
+        <section class="text-center pt-6 sm:pt-12 flex flex-col items-center">
+            <!-- Celebratory Badge -->
+            <div id="dateBadge" class="inline-flex items-center gap-2 bg-white/90 border border-amber-300/70 text-velvet px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm mb-6 gold-glow">
+                <span class="text-base">👑</span>
+                <span id="countdownText">It's Your Special Day — 17th December!</span>
+                <span class="text-base">✨</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-velvet tracking-tight leading-tight mb-4">
+                Happy Birthday, <span class="text-transparent bg-clip-text bg-gradient-to-r from-deepRose via-pink-500 to-amber-500">Anam!</span> ❤️
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="font-serif italic text-lg sm:text-2xl text-velvet/80 max-w-xl mx-auto mb-8">
+                To my favorite person, my cutest <span class="font-semibold text-deepRose underline decoration-pink-300 decoration-wavy underline-offset-4">Babee</span> — December 17th
+            </p>
+
+            <!-- Celebrate Button -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="triggerCelebration(true)" class="group relative inline-flex items-center gap-2.5 bg-gradient-to-r from-deepRose to-pink-500 hover:from-pink-600 hover:to-deepRose text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-pink-500/30 transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+                    <span class="text-xl group-hover:animate-bounce">🎉</span>
+                    <span>Tap to Celebrate Babee!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. PHOTO MEMORIES GALLERY (4 Polaroid Cards) -->
+        <section id="memories" class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-xs uppercase tracking-widest text-deepRose font-bold">My Favorite Views</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-velvet">Prettiest Moments of Babee 📸</h2>
+                <p class="text-sm sm:text-base text-velvet/70 max-w-lg mx-auto">
+                    Tap any Polaroid to read a secret note from Saad (or tap "Add Photo" on any card to load Anam's photos directly from your gallery!).
+                </p>
+            </div>
+
+            <!-- 4 Polaroid Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-6 pt-4">
+                
+                <!-- Card 1 -->
+                <div class="polaroid -rotate-2 relative group cursor-pointer" onclick="openPhotoModal(0)">
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-100">
+                        <img id="photo-img-0" src="https://placehold.co/450x600/2b1b24/ffd6e3?text=Anam+%E2%9C%A8%0A(Photo+1)" alt="Anam Photo 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <label onclick="event.stopPropagation()" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-white text-velvet text-xs font-semibold px-3 py-1.5 rounded-full shadow cursor-pointer transition flex items-center gap-1">
+                            <span>📷</span> Set Photo
+                            <input type="file" accept="image/*" class="hidden" onchange="loadUserPhoto(event, 0)">
+                        </label>
+                    </div>
+                    <div class="pt-4 text-center">
+                        <p class="font-serif italic font-semibold text-velvet text-base">Looking gorgeous as always ✨</p>
+                        <span class="text-[11px] text-deepRose font-medium">Tap for sweet note 💌</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="polaroid rotate-2 relative group cursor-pointer" onclick="openPhotoModal(1)">
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-100">
+                        <img id="photo-img-1" src="https://placehold.co/450x600/ffe4ec/d6336c?text=My+Babee+%F0%9F%92%95%0A(Photo+2)" alt="Anam Photo 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <label onclick="event.stopPropagation()" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-white text-velvet text-xs font-semibold px-3 py-1.5 rounded-full shadow cursor-pointer transition flex items-center gap-1">
+                            <span>📷</span> Set Photo
+                            <input type="file" accept="image/*" class="hidden" onchange="loadUserPhoto(event, 1)">
+                        </label>
+                    </div>
+                    <div class="pt-4 text-center">
+                        <p class="font-serif italic font-semibold text-velvet text-base">My prettiest Babee 💕</p>
+                        <span class="text-[11px] text-deepRose font-medium">Tap for sweet note 💌</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="polaroid -rotate-1 relative group cursor-pointer" onclick="openPhotoModal(2)">
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-100">
+                        <img id="photo-img-2" src="https://placehold.co/450x600/ffd6e3/4a1525?text=Cutie+Pie+%F0%9F%98%8D%0A(Photo+3)" alt="Anam Photo 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <label onclick="event.stopPropagation()" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-white text-velvet text-xs font-semibold px-3 py-1.5 rounded-full shadow cursor-pointer transition flex items-center gap-1">
+                            <span>📷</span> Set Photo
+                            <input type="file" accept="image/*" class="hidden" onchange="loadUserPhoto(event, 2)">
+                        </label>
+                    </div>
+                    <div class="pt-4 text-center">
+                        <p class="font-serif italic font-semibold text-velvet text-base">That cute pout I love 😍</p>
+                        <span class="text-[11px] text-deepRose font-medium">Tap for sweet note 💌</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="polaroid rotate-2 relative group cursor-pointer" onclick="openPhotoModal(3)">
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-100">
+                        <img id="photo-img-3" src="https://placehold.co/450x600/fff0f5/d6336c?text=Forever+Mine+%E2%9D%A4%EF%B8%8F%0A(Photo+4)" alt="Anam Photo 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <label onclick="event.stopPropagation()" class="absolute bottom-2.5 right-2.5 bg-white/90 hover:bg-white text-velvet text-xs font-semibold px-3 py-1.5 rounded-full shadow cursor-pointer transition flex items-center gap-1">
+                            <span>📷</span> Set Photo
+                            <input type="file" accept="image/*" class="hidden" onchange="loadUserPhoto(event, 3)">
+                        </label>
+                    </div>
+                    <div class="pt-4 text-center">
+                        <p class="font-serif italic font-semibold text-velvet text-base">Forever my favorite smile ❤️</p>
+                        <span class="text-[11px] text-deepRose font-medium">Tap for sweet note 💌</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE BIRTHDAY CAKE & CANDLE BLOW -->
+        <section id="cake-section" class="bg-white/75 backdrop-blur-md border border-pink-200 rounded-3xl p-6 sm:p-12 shadow-xl shadow-pink-200/40 text-center max-w-2xl mx-auto">
+            <span class="text-xs uppercase tracking-widest text-deepRose font-bold">Birthday Ritual</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-velvet mt-1 mb-2">Make a Wish, Babee! 🎂</h2>
+            <p id="cakeInstruction" class="text-sm sm:text-base text-velvet/75 mb-6">
+                Close your eyes, make the sweetest wish, and blow out the candles!
+            </p>
+
+            <!-- Cute Custom SVG Birthday Cake -->
+            <div class="relative w-64 h-64 mx-auto my-2 flex items-center justify-center select-none">
+                <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-md">
+                    <!-- Cake Plate -->
+                    <ellipse cx="120" cy="212" rx="95" ry="14" fill="#FCE7F3" stroke="#F472B6" stroke-width="2"/>
+                    
+                    <!-- Bottom Cake Tier -->
+                    <rect x="45" y="152" width="150" height="55" rx="14" fill="#F9A8D4"/>
+                    <path d="M45 166 Q63 180 82 166 T120 166 T158 166 T195 166 L195 156 Q195 152 185 152 L55 152 Q45 152 45 156 Z" fill="#FFF5F7"/>
+                    
+                    <!-- Top Cake Tier -->
+                    <rect x="68" y="102" width="104" height="50" rx="12" fill="#F472B6"/>
+                    <path d="M68 114 Q81 126 94 114 T120 114 T146 114 T172 114 L172 106 Q172 102 164 102 L76 102 Q68 102 68 106 Z" fill="#FFFFFF"/>
+
+                    <!-- Decorative Gold & Pink Sprinkles -->
+                    <circle cx="85" cy="135" r="3" fill="#FDE047"/>
+                    <circle cx="120" cy="138" r="3" fill="#FFFFFF"/>
+                    <circle cx="155" cy="134" r="3" fill="#FDE047"/>
+                    <circle cx="72" cy="188" r="3.5" fill="#FFF"/>
+                    <circle cx="105" cy="192" r="3.5" fill="#FDE047"/>
+                    <circle cx="138" cy="190" r="3.5" fill="#FFF"/>
+                    <circle cx="170" cy="186" r="3.5" fill="#FDE047"/>
+
+                    <!-- Candle 1 (Left) -->
+                    <rect x="86" y="68" width="8" height="34" rx="3" fill="#FFF" stroke="#F472B6" stroke-width="1.5"/>
+                    <line x1="90" y1="62" x2="90" y2="68" stroke="#4A1525" stroke-width="2"/>
+                    <g id="flame-1" class="flame">
+                        <path d="M90 42 C84 52, 84 60, 90 62 C96 60, 96 52, 90 42 Z" fill="#F59E0B"/>
+                        <path d="M90 48 C87 54, 87 59, 90 60 C93 59, 93 54, 90 48 Z" fill="#FEF08A"/>
+                    </g>
+                    <circle id="smoke-1" class="smoke" cx="90" cy="52" r="5" fill="#CBD5E1"/>
+
+                    <!-- Candle 2 (Center) -->
+                    <rect x="116" y="62" width="8" height="40" rx="3" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+                    <line x1="120" y1="56" x2="120" y2="62" stroke="#4A1525" stroke-width="2"/>
+                    <g id="flame-2" class="flame">
+                        <path d="M120 35 C113 46, 113 55, 120 57 C127 55, 127 46, 120 35 Z" fill="#F59E0B"/>
+                        <path d="M120 42 C116 49, 116 54, 120 55 C124 54, 124 49, 120 42 Z" fill="#FEF08A"/>
+                    </g>
+                    <circle id="smoke-2" class="smoke" cx="120" cy="46" r="6" fill="#CBD5E1"/>
+
+                    <!-- Candle 3 (Right) -->
+                    <rect x="146" y="68" width="8" height="34" rx="3" fill="#FFF" stroke="#F472B6" stroke-width="1.5"/>
+                    <line x1="150" y1="62" x2="150" y2="68" stroke="#4A1525" stroke-width="2"/>
+                    <g id="flame-3" class="flame">
+                        <path d="M150 42 C144 52, 144 60, 150 62 C156 60, 156 52, 150 42 Z" fill="#F59E0B"/>
+                        <path d="M150 48 C147 54, 147 59, 150 60 C153 59, 153 54, 150 48 Z" fill="#FEF08A"/>
+                    </g>
+                    <circle id="smoke-3" class="smoke" cx="150" cy="52" r="5" fill="#CBD5E1"/>
+                </svg>
+            </div>
+
+            <!-- Action Button -->
+            <button id="blowBtn" onclick="blowCandles()" class="bg-gradient-to-r from-amber-400 via-pink-500 to-deepRose text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer">
+                Make a Wish & Blow Candles 🎂
+            </button>
+
+            <!-- Secret Birthday Wish Revealed After Blowing Candles -->
+            <div id="secretWishBox" class="hidden mt-6 p-5 bg-gradient-to-r from-pink-50 to-amber-50 border border-pink-300 rounded-2xl transition-all duration-500">
+                <p class="font-serif italic text-lg sm:text-xl text-deepRose font-semibold">
+                    "May Allah fulfill every single wish of yours, Anam! Tum hamesha aise hi hasti raho aur chamakti raho. Happy Birthday my Babee! ❤️✨"
+                </p>
+                <p class="text-xs font-bold text-velvet/70 mt-2">— Forever yours, Saad</p>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE LOVE LETTER / ENVELOPE REVEAL -->
+        <section id="love-letter" class="max-w-2xl mx-auto">
+            <div class="bg-white/90 border-2 border-pink-200 rounded-3xl shadow-xl shadow-pink-200/30 overflow-hidden">
+                <!-- Envelope Header / Trigger -->
+                <div onclick="toggleLetter()" class="bg-gradient-to-r from-pink-100 via-rose-100 to-pink-100 p-6 sm:p-8 text-center cursor-pointer hover:from-pink-200/70 hover:to-rose-200/70 transition select-none">
+                    <div id="envelopeIcon" class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center text-3xl shadow-md mb-3 transition-transform duration-500">
+                        💌
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-velvet">A Letter for Babee</h2>
+                    <p id="envelopePrompt" class="text-xs sm:text-sm text-deepRose font-semibold mt-1">
+                        Tap to break the seal & read Saad's message ✨
+                    </p>
+                </div>
+
+                <!-- Letter Body -->
+                <div id="letterBody" class="letter-content px-6 sm:px-10 bg-[#fffcfd]">
+                    <div class="border-l-4 border-deepRose pl-4 sm:pl-6 space-y-4 text-velvet/90 leading-relaxed text-sm sm:text-base">
+                        <p class="font-serif italic text-xl text-deepRose font-semibold">Meri Pyaari Babee,</p>
+                        <p>
+                            Happy Birthday, Anam! ❤️ Aaj 17 December hai—mera sabse favorite din, kyunki aaj ke din meri duniya ki sabse khoobsurat aur pyaari insaan is duniya mein aayi thi.
+                        </p>
+                        <p>
+                            Sach kahun toh jab se tum meri life mein aayi ho, har din thoda aur special, thoda aur khushnuma ho gaya hai. Tumhari woh cute si smile, tumhari baatein, aur tumhara gussa bhi mujhe sabse zyada pyaara lagta hai.
+                        </p>
+                        <p>
+                            Main bas yahi dua karta hoon ki tumhari zindagi mein kabhi koi gham na aaye, tumhare saare sapne poore hon, aur main har birthday par aise hi tumhare saath khada rahun.
+                        </p>
+                        <p class="font-serif italic text-lg text-deepRose font-semibold pt-2">
+                            Once again, Happy Birthday my Babee! I love you endlessly. 💖
+                        </p>
+                        <p class="font-bold text-velvet text-right pt-2">
+                            — Tumhara Saad ❤️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. REASONS WHY I LOVE YOU (Interactive Flip Cards) -->
+        <section class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-xs uppercase tracking-widest text-deepRose font-bold">Tap Each Card</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-velvet">Why You're My Favorite Person 💕</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">😍</span>
+                            <h3 class="font-serif font-bold text-lg text-velvet">Reason #1</h3>
+                            <p class="text-xs text-deepRose mt-1 font-medium">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-medium text-sm sm:text-base leading-relaxed">
+                                "Tumhari aankhein aur woh cute sa pout—dekhte hi mera saara stress gayab ho jata hai Babee!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">✨</span>
+                            <h3 class="font-serif font-bold text-lg text-velvet">Reason #2</h3>
+                            <p class="text-xs text-deepRose mt-1 font-medium">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-medium text-sm sm:text-base leading-relaxed">
+                                "Tumhara saaf dil aur jis tarah tum meri choti-choti baaton ki care karti ho, that means the world to me."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">🌸</span>
+                            <h3 class="font-serif font-bold text-lg text-velvet">Reason #3</h3>
+                            <p class="text-xs text-deepRose mt-1 font-medium">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-medium text-sm sm:text-base leading-relaxed">
+                                "Traditional ho ya casual, tum har look mein kisi pari se kam nahi lagti Anam!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">💖</span>
+                            <h3 class="font-serif font-bold text-lg text-velvet">Reason #4</h3>
+                            <p class="text-xs text-deepRose mt-1 font-medium">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-medium text-sm sm:text-base leading-relaxed">
+                                "Kyunki tum meri Babee ho, meri best friend ho, aur meri sabse khoobsurat dua ka jawab ho."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="relative z-10 border-t border-pink-200/80 bg-white/70 backdrop-blur-sm py-8 px-4 text-center">
+        <p class="font-serif text-base sm:text-lg font-semibold text-velvet">
+            Made with all my ❤️ by <span class="text-deepRose">Saad</span> — For <span class="text-deepRose">Anam (Babee)</span> | 17 Dec
+        </p>
+        <p class="text-xs text-velvet/60 mt-1">Forever & Always ✨</p>
+    </footer>
+
+    <!-- Lightbox Modal for Photo Memories -->
+    <div id="photoModal" class="fixed inset-0 z-50 hidden bg-velvet/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoModal()">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl transform transition-all relative" onclick="event.stopPropagation()">
+            <button onclick="closePhotoModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-pink-100 text-deepRose font-bold flex items-center justify-center hover:bg-pink-200 cursor-pointer">
+                ✕
+            </button>
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-pink-50 mb-4">
+                <img id="modalImage" src="" alt="Anam Memory" class="w-full h-full object-cover">
+            </div>
+            <h3 id="modalCaption" class="font-serif text-xl font-bold text-velvet text-center"></h3>
+            <p id="modalNote" class="text-sm text-velvet/80 text-center mt-2 leading-relaxed px-2"></p>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Floating Hearts & Sparkles Background Generator ---
+        function initFloatingBackground() {
+            const container = document.getElementById('floatingBg');
+            const symbols = ['❤️', '💖', '✨', '🌸', '💕', '🦋'];
+            const count = 22;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-item select-none';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // --- 2. Celebratory Sound Chime using Tone.js ---
+        async function playBirthdayChime() {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    await Tone.start();
+                    const synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.02, decay: 0.3, sustain: 0.2, release: 1 }
+                    }).toDestination();
+                    synth.volume.value = -8;
+                    const now = Tone.now();
+                    // Sweet "Happy Birthday" opening notes
+                    synth.triggerAttackRelease("C5", "8n", now);
+                    synth.triggerAttackRelease("C5", "8n", now + 0.25);
+                    synth.triggerAttackRelease("D5", "4n", now + 0.5);
+                    synth.triggerAttackRelease("C5", "4n", now + 0.9);
+                    synth.triggerAttackRelease("F5", "4n", now + 1.3);
+                    synth.triggerAttackRelease("E5", "2n", now + 1.7);
+                }
+            } catch (e) {
+                // Fail silently if audio context blocked
+            }
+        }
+
+        // --- 3. Confetti Particle System ---
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerCelebration(withSound = false) {
+            if (withSound) playBirthdayChime();
+            const colors = ['#D6336C', '#F472B6', '#FBBF24', '#FB7185', '#A855F7', '#FDE047'];
+            for (let i = 0; i < 110; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: canvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.85) * 18,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    gravity: 0.35,
+                    alpha: 1
+                });
+            }
+            if (!animationId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.vRot;
+                p.alpha -= 0.008;
+
+                if (p.alpha <= 0) {
+                    particles.splice(index, 1);
+                    return;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(animateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        // --- 4. Photo Memories Modal & Local Photo Loader ---
+        const memoryNotes = [
+            {
+                caption: "Looking gorgeous as always ✨",
+                note: "Is black outfit mein tum bilkul kisi queen se kam nahi lag rahi Babee! Nazar na lage meri Anam ko. ❤️"
+            },
+            {
+                caption: "My prettiest Babee 💕",
+                note: "White dress aur tumhari yeh ada—mera dil har baar tum par aa jata hai. Happy Birthday jaan!"
+            },
+            {
+                caption: "That cute pout I love 😍",
+                note: "Tumhara yeh cute sa pout meri sabse favorite cheez hai. Hamesha aise hi cute rehna!"
+            },
+            {
+                caption: "Forever my favorite smile ❤️",
+                note: "Chahe koi bhi din ho, tumhara chehra dekhte hi mera din ban jata hai. Love you forever, Saad."
+            }
+        ];
+
+        function loadUserPhoto(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById(`photo-img-${index}`).src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openPhotoModal(index) {
+            const imgSrc = document.getElementById(`photo-img-${index}`).src;
+            document.getElementById('modalImage').src = imgSrc;
+            document.getElementById('modalCaption').textContent = memoryNotes[index].caption;
+            document.getElementById('modalNote').textContent = memoryNotes[index].note;
+            document.getElementById('photoModal').classList.remove('hidden');
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.add('hidden');
+        }
+
+        // --- 5. Interactive Cake Candle Blow ---
+        let candlesBlown = false;
+        function blowCandles() {
+            const btn = document.getElementById('blowBtn');
+            const wishBox = document.getElementById('secretWishBox');
+            const instruction = document.getElementById('cakeInstruction');
+
+            if (!candlesBlown) {
+                // Extinguish flames & show smoke
+                [1, 2, 3].forEach(id => {
+                    document.getElementById(`flame-${id}`).style.display = 'none';
+                    const smoke = document.getElementById(`smoke-${id}`);
+                    smoke.classList.remove('active');
+                    void smoke.offsetWidth; // trigger reflow
+                    smoke.classList.add('active');
+                });
+
+                candlesBlown = true;
+                btn.textContent = "Relight Candles ✨";
+                instruction.textContent = "Yay!! Happy Birthday Anam! 🎉";
+                wishBox.classList.remove('hidden');
+                triggerCelebration(true);
+            } else {
+                // Relight candles
+                [1, 2, 3].forEach(id => {
+                    document.getElementById(`flame-${id}`).style.display = 'block';
+                    document.getElementById(`smoke-${id}`).classList.remove('active');
+                });
+                candlesBlown = false;
+                btn.textContent = "Make a Wish & Blow Candles 🎂";
+                instruction.textContent = "Close your eyes, make the sweetest wish, and blow out the candles!";
+                wishBox.classList.add('hidden');
+            }
+        }
+
+        // --- 6. Love Letter Envelope Toggle ---
+        let letterOpen = false;
+        function toggleLetter() {
+            const body = document.getElementById('letterBody');
+            const icon = document.getElementById('envelopeIcon');
+            const prompt = document.getElementById('envelopePrompt');
+
+            letterOpen = !letterOpen;
+            if (letterOpen) {
+                body.classList.add('open');
+                icon.textContent = '💖';
+                icon.style.transform = 'scale(1.1) rotate(8deg)';
+                prompt.textContent = 'Tap to fold letter';
+                triggerCelebration(false);
+            } else {
+                body.classList.remove('open');
+                icon.textContent = '💌';
+                icon.style.transform = 'scale(1) rotate(0deg)';
+                prompt.textContent = "Tap to break the seal & read Saad's message ✨";
+            }
+        }
+
+        // --- Initialize on Window Load ---
+        window.onload = function() {
+            initFloatingBackground();
+            setTimeout(() => triggerCelebration(false), 600);
+        };
+    </script>
+</body>
+</html>
